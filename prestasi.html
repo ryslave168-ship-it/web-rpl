@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekayasa Perangkat Lunak - SMK Muhammadiyah 1 Yogyakarta</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Temukan karya dan inovasi jurusan Rekayasa Perangkat Lunak di SMK Muhammadiyah 1 Yogyakarta.">
+  <meta name="keywords" content="RPL, SMK Muhammadiyah 1 Yogyakarta, Rekayasa Perangkat Lunak, SMK Muhiyo, Pemrograman, Game, Website">
+  <meta property="og:title" content="RPL SMK Muhammadiyah 1 Yogyakarta" />
+  <meta property="og:description" content="Pelajari jurusan Rekayasa Perangkat Lunak dan temukan karya siswa SMK Muhiyo." />
+  <meta property="og:image" content="logo rpl.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rplsmkmuhiyo.id" />
+  <link rel="icon" href="logo rpl.png" />
+
+  <!-- Fonts & AOS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- External CSS -->
+  <style>
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --accent: #ffd700;
+  --light: #ffffff;
+  --gray: #f1f3f9;
+  --text-dark: #1f1f1f;
+  --bg: #f9fafc;
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  --hover-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* DARK MODE VARIABLES */
+body.dark-mode {
+  --bg: #0e0e11;
+  --light: #1a1a1d;
+  --gray: #222;
+  --text-dark: #f5f5f5;
+  --primary: #4e5ed3;
+  --secondary: #6a40a2;
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  --hover-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ---------- BASE STYLES ---------- */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  transition: background 0.3s, color 0.3s;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.nav-left { 
+  display: flex; 
+  align-items: center; 
+}
+
+.logo-image { 
+  height: 45px; 
+  width: 45px;
+  margin-right: 12px; 
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.brand-name { 
+  font-size: 1.4rem; 
+  font-weight: 700; 
+  letter-spacing: 0.5px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-menu { 
+  align-items: center;
+  display: flex; 
+  list-style: none; 
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav-link:hover, 
+.nav-link.active { 
+  color: var(--accent); 
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/*----------- dropdown ------------*/
+.nav-item.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown-arrow {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-item.dropdown:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--light);
+  min-width: 200px;
+  border-radius: 10px;
+  box-shadow: var(--hover-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  list-style: none;
+  padding: 0.5rem 0;
+  z-index: 1000;
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.dropdown-link:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ---------- DARK MODE TOGGLE ---------- */
+.toggle-container { 
+  position: relative;
+}
+
+.toggle-label {
+  background: rgba(255, 255, 255, 0.2);
+  width: 60px;
+  height: 30px;
+  border-radius: 30px;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.toggle-ball {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 3px;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#dark-toggle:checked + .toggle-label { 
+  background: rgba(0, 0, 0, 0.3); 
+}
+
+#dark-toggle:checked + .toggle-label .toggle-ball { 
+  transform: translateX(30px); 
+}
+
+#dark-toggle { 
+  display: none; 
+}
+
+/* ---------- HAMBURGER MENU ---------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero-section {
+  margin-top: 80px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 4rem 0;
+  display: flex;
+  align-items: center;
+  min-height: 90vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+  background-size: cover;
+}
+
+.hero-content {
+  flex: 1;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: var(--accent);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.hero-image {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.code-animation {
+  width: 100%;
+  max-width: 500px;
+}
+
+.code-window {
+  background: var(--dark);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--hover-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.window-header {
+  background: var(--gray);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.window-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.window-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.window-dots span:nth-child(1) { background: #ff5f57; }
+.window-dots span:nth-child(2) { background: #ffbd2e; }
+.window-dots span:nth-child(3) { background: #28ca42; }
+
+.window-title {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.code-content {
+  padding: 2rem;
+  background: #1a1a1a;
+  min-height: 200px;
+}
+
+.code-content pre {
+  color: #f8f8f2;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/*------baru ditambahkan------*/
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.hero-image {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.code-animation {
+  width: 100%;
+  max-width: 500px;
+}
+
+.code-window {
+  background: var(--dark);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--hover-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.window-header {
+  background: var(--gray);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.window-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.window-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.window-dots span:nth-child(1) { background: #ff5f57; }
+.window-dots span:nth-child(2) { background: #ffbd2e; }
+.window-dots span:nth-child(3) { background: #28ca42; }
+
+.window-title {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.code-content {
+  padding: 2rem;
+  background: #1a1a1a;
+  min-height: 200px;
+}
+
+.code-content pre {
+  color: #f8f8f2;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1f1f1f;
+}
+
+.btn-primary:hover {
+  background: #e6c200;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btn-whatsapp:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  opacity: 0.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.feature-item {
+  background: var(--light);
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-item h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.feature-item p {
+  color: var(--text-dark);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---------- ABOUT US IMAGE & TEAM ---------- */
+.about-us-photo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.about-us-photo-img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  object-fit: cover;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.team-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border: 4px solid var(--light);
+}
+
+.stat-item {
+  background: var(--light);
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+}
+
+.stat-item h4 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.stat-item p {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* ---------- PRODUK SECTION ---------- */
+.produk-section {
+  background: var(--gray);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.product-item {
+  background: var(--light);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.product-item:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--hover-shadow);
+}
+
+.product-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-item h3 {
+  color: var(--primary);
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.product-item p {
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.product-features {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.product-features li {
+  padding: 0.5rem 0;
+  color: var(--text-dark);
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.product-features li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+
+/* ---------- PRESTASI SECTION ---------- */
+.prestasi-section {
+  background: var(--gray);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.achievement-card {
+  background: var(--light);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+}
+
+.achievement-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.achievement-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.achievement-card:hover .achievement-image img {
+  transform: scale(1.1);
+}
+
+.achievement-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--accent);
+  color: var(--text-dark);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.achievement-content {
+  padding: 1.5rem;
+}
+
+.achievement-category {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.achievement-content h3 {
+  margin: 0.5rem 0 1rem;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.achievement-content p {
+  color: var(--text-dark);
+  opacity: 0.8;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.achievement-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.achievement-level {
+  background: var(--primary);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+}
+
+.achievement-date {
+  color: var(--text-dark);
+  opacity: 0.7;
+}
+
+.achievements-cta {
+  text-align: center;
+  background: var(--light);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+}
+
+.achievements-cta p {
+  margin-bottom: 1.5rem;
+  color: var(--text-dark);
+}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  height: 300px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { 
+  transform: scale(1.1); 
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 2rem 1.5rem 1.5rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.gallery-overlay p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+
+/* ---------- JADWAL SECTION ---------- */
+.jadwal-section {
+  background: var(--bg);
+}
+
+.calendar-container {
+  background: var(--light);
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.calendar-header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.events-list {
+  padding: 2rem;
+}
+
+.event-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  transition: background-color 0.3s;
+  gap: 1.5rem;
+}
+
+.event-item:hover {
+  background: var(--gray);
+}
+
+.event-item:last-child {
+  border-bottom: none;
+}
+
+.event-type-indicator {
+  width: 4px;
+  height: 60px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.event-type-indicator.workshop {
+  background: var(--primary);
+}
+
+.event-type-indicator.presentation {
+  background: var(--secondary);
+}
+
+.event-type-indicator.competition {
+  background: var(--accent);
+}
+
+.event-date {
+  text-align: center;
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.event-day {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.event-month {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.event-details {
+  flex: 1;
+}
+
+.event-details h4 {
+  margin: 0 0 0.5rem;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+}
+
+.event-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.event-details p {
+  color: var(--text-dark);
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.no-events {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-dark);
+  opacity: 0.7;
+}
+
+.calendar-cta {
+  text-align: center;
+  color: var(--text-dark);
+  background: var(--light);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+}
+
+/* ---------- KONTAK SECTION ---------- */
+.kontak-section {
+  background: var(--gray);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  background: var(--light);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: transform 0.3s;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.contact-item:hover {
+  transform: translateY(-5px);
+}
+
+.contact-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  width: 50px;
+  text-align: center;
+}
+
+.contact-text h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.contact-text p {
+  color: var(--text-dark);
+  text-align: left;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.contact-form-container {
+  background: var(--light);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s;
+  background: var(--bg);
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: var(--error);
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+  min-height: 1.2em;
+}
+
+.form-success {
+  background: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  border: 1px solid #c3e6cb;
+  text-align: center;
+}
+
+/* ---------- KOMENTAR SECTION ---------- */
+.comments-section {
+  background: var(--light);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+}
+
+.comments-container {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.comments-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-container::-webkit-scrollbar-track {
+  background: var(--gray);
+  border-radius: 3px;
+}
+
+.comments-container::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.comment-card {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--primary);
+  transition: transform 0.2s;
+}
+
+.comment-card:hover {
+  transform: translateX(5px);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.comment-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.comment-email {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.comment-time {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.comment-content {
+  margin: 0.5rem 0;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.comment-subject {
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comment-subject i {
+  font-size: 0.9rem;
+}
+
+.comment-text {
+  color: var(--text-dark);
+  padding: 0.75rem;
+  background: rgba(0,0,0,0.02);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.comment-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.comment-contact {
+  font-size: 0.85rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comment-delete {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  
+}
+
+.comment-delete:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  
+}
+
+.storage-info {
+  background: rgba(var(--primary-rgb), 0.05) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.1);
+}
+
+.progress {
+  background-color: var(--gray);
+  
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  
+}
+
+/* Dark mode adjustments */
+.dark-mode .comment-card {
+  background: #2a2a2a;
+  border-left-color: var(--primary);
+}
+
+.dark-mode .comment-text {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--accent);
+}
+
+.dark-mode .comment-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .storage-info {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .comments-container {
+    max-height: 400px;
+  }
+  
+  .comment-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .comment-time {
+    align-self: flex-end;
+  }
+}
+
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 4rem 0 2rem;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,0 1000,1000 0,1000"/></svg>');
+  background-size: cover;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-logo {
+  height: 60px;
+  width: 60px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.footer-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-links h4,
+.footer-social h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-link {
+  display: inline-block;
+  font-size: 1.5rem;
+  transition: transform 0.3s;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- WHATSAPP WIDGET ---------- */
+.whatsapp-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--light);
+  border-radius: 10px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+  z-index: 1000;
+  min-width: 250px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+}
+
+.whatsapp-header {
+  padding: 15px;
+  background: linear-gradient(135deg, black);
+  color: white;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.3s;
+}
+
+.whatsapp-header:hover {
+  background: linear-gradient(135deg, rgb(37, 37, 37));
+}
+
+.whatsapp-icon {
+  font-size: 1.5rem;
+}
+
+.whatsapp-arrow {
+  margin-left: auto;
+  font-size: 0.8rem;
+  transition: transform 0.3s;
+}
+
+.whatsapp-widget.open .whatsapp-arrow {
+  transform: rotate(180deg);
+}
+
+.whatsapp-content {
+  padding: 15px;
+  background: var(--light);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.whatsapp-content p {
+  margin-bottom: 15px;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.whatsapp-info small {
+  color: #666;
+  font-size: 0.8rem;
+  display: block;
+  text-align: center;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 1100px) {
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+  
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 968px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  
+  .hero-content {
+    padding: 1rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-image {
+    padding: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .calendar-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--primary);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 999;
+  }
+  
+  .nav-menu.active { 
+    right: 0; 
+  }
+  
+  .nav-item { 
+    margin: 1.2rem 0; 
+  }
+  
+  .nav-link {
+    font-size: 1.2rem;
+    padding: 0.5rem 1.5rem;
+  }
+  
+  .hamburger { 
+    display: flex; 
+    z-index: 1000;
+  }
+  
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .hero-stats {
+    justify-content: center;
+  }
+  
+  .section {
+    padding: 4rem 0;
+  }
+  
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  .calendar-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .event-item {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1rem;
+  }
+  
+  .event-date {
+    margin-bottom: 1rem;
+  }
+  
+  .event-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .whatsapp-widget {
+    bottom: 10px;
+    right: 10px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .nav-container {
+    padding: 0 1rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  
+  .section-header h2 {
+    font-size: 2rem;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .feature-item,
+  .product-item,
+  .contact-item {
+    padding: 1.5rem;
+  }
+  
+  .code-content {
+    padding: 1rem;
+  }
+  
+  .code-content pre {
+    font-size: 0.8rem;
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+      <div class="nav-left">
+        <img src="logo rpl.png" alt="Logo RPL SMK Muhiyo" class="logo-image">
+        <span class="brand-name">RPL SMK Muhiyo</span>
+      </div>
+
+      <div class="nav-right">
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="index.html#about" class="nav-link">Tentang</a></li>
+          <li class="nav-item"><a href="index.html#produk" class="nav-link">Produk</a></li>
+          <li class="nav-item dropdown">
+            <a href="#lainnya" class="nav-link dropdown-toggle">
+              Kegiatan <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="prestasi.html" class="dropdown-link">Prestasi</a></li>
+              
+              <li><a href="jadwal.html" class="dropdown-link">Jadwal Event</a></li>
+              
+            </ul>
+          </li>
+        </ul>
+
+        <!--  Dark Mode Toggle -->
+        <div class="toggle-container" aria-label="Mode Gelap/Terang">
+          <input type="checkbox" id="dark-toggle" aria-label="Ubah mode gelap">
+          <label for="dark-toggle" class="toggle-label" aria-hidden="true">
+            <span class="toggle-ball"></span>
+          </label>
+        </div>
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger" id="hamburger" aria-label="Menu navigasi" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+
+    <!-- PRESTASI -->
+  <section id="prestasi" class="section prestasi-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Prestasi & Penghargaan</h2>
+        <p>Pencapaian membanggakan siswa RPL SMK Muhammadiyah 1 Yogyakarta</p>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="achievement-image">
+            <img src="bg (2).jpg" alt=""  onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjFmM2Y5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5QcmVzdGFzaSBSUExcbmltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+            <div class="achievement-badge">2024</div>
+          </div>
+          <div class="achievement-content">
+            <span class="achievement-category">Programming</span>
+            <h3>Juara Lomba Coding Game Making Scratch</h3>
+            <p>Meraih juara dalam kompetisi game maker.</p>
+            <div class="achievement-meta">
+              <span class="achievement-level">regional</span>
+              <span class="achievement-date">2024</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="achievement-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="achievement-image">
+            <img src="bg (2).jpg" alt=""  onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjFmM2Y5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5CZXN0IEFwcCBEZXNpZ25cbmltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+            <div class="achievement-badge">2025</div>
+          </div>
+          <div class="achievement-content">
+            <span class="achievement-category">Design</span>
+            <h3>Best Design UI/UX Award</h3>
+            <p>Penghargaan untuk desain inovatif dalam kompetisi UI/UX design tingkat regional.</p>
+            <div class="achievement-meta">
+              <span class="achievement-level">Regional</span>
+              <span class="achievement-date">2025</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="achievement-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="achievement-image">
+            <img src="bg (2).jpg" alt=""  onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjFmM2Y5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5PbGlwaWFkZSBLb21wdXRlclxuaW1hZ2U8L3RleHQ+PC9zdmc+'">
+            <div class="achievement-badge">2025</div>
+          </div>
+          <div class="achievement-content">
+            <span class="achievement-category">Academic</span>
+            <h3>Olimpiade Komputer</h3>
+            <p>Masuk sebagai finalis dalam olimpiade komputer</p>
+            <div class="achievement-meta">
+              <span class="achievement-level">Provinsi</span>
+              <span class="achievement-date">2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="achievements-cta" data-aos="fade-up">
+        <p>Ingin ikut berprestasi? Ikuti Kami.</p>
+        <a href="index.html#kontak" class="btn btn-primary">Ikuti Kami</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <img src="logo rpl.png" alt="Logo RPL" class="footer-logo">
+          <h3>RPL SMK Muhiyo</h3>
+          <p>Menciptakan generasi digital yang kreatif dan inovatif melalui pendidikan rekayasa perangkat lunak berkualitas.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="index.html#about">Tentang</a>
+          <a href="index.html#produk">Produk</a>
+          <a href="prestasi.html">Prestasi</a>
+          <a href="index.html#galeri">Galeri</a>
+          <a href="index.html#kontak">Kontak</a>
+          <a href="jadwal.html">Jadwal</a>
+        </div>
+        <div class="footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1CbiLPomPk/" class="social-link" aria-label="Facebook"><img src="fb.png" style="width: 45px;"></a>
+            <a href="https://www.instagram.com/rplsmkmuhiyo?igsh=MW04cndtbzRkZ2lqeg==" class="social-link" aria-label="Instagram"><img src="ig.png" style="width: 45px;"></a>
+            <a href="https://linktr.ee/rplsmkmuhiyo" class="social-link" aria-label="Linktree"><img src="copy.png" style="width: 45px;"><a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RPL SMK Muhammadiyah 1 Yogyakarta. Semua Hak Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <div class="whatsapp-widget" id="whatsappWidget">
+    <div class="whatsapp-header" id="whatsappHeader">
+      <div class="whatsapp-icon">💬</div>
+      <span>Butuh Bantuan?</span>
+      <div class="whatsapp-arrow">▲</div>
+    </div>
+    <div class="whatsapp-content" id="whatsappContent" style="display: none;">
+      <p>Halo! Ada yang bisa kami bantu?</p>
+      <button class="btn btn-whatsapp" id="whatsappButton" align="center">
+        💬 Chat via WhatsApp
+      </button>
+      <div class="whatsapp-info">
+        <small>Biasanya membalas dalam beberapa menit</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>// Initialize AOS (Animate On Scroll)
+AOS.init({ 
+  duration: 800, 
+  once: true,
+  offset: 100,
+  easing: 'ease-out-cubic'
+});
+
+// DOM Elements
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+const darkToggle = document.getElementById('dark-toggle');
+const body = document.body;
+const contactForm = document.getElementById('contactForm');
+const whatsappWidget = document.getElementById('whatsappWidget');
+const whatsappHeader = document.getElementById('whatsappHeader');
+const whatsappContent = document.getElementById('whatsappContent');
+const whatsappButton = document.getElementById('whatsappButton');
+
+// Mobile Navigation
+function initMobileNavigation() {
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', 
+      hamburger.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
+    );
+  });
+
+  // Close menu when clicking on a link
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-container') && navMenu.classList.contains('active')) {
+      navMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Handle escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+      navMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+// Dark Mode Functionality
+function initDarkMode() {
+  // Check saved preference or system preference
+  const savedMode = localStorage.getItem('darkMode');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+  if (savedMode === 'enabled' || (!savedMode && systemPrefersDark)) {
+    body.classList.add('dark-mode');
+    darkToggle.checked = true;
+  }
+
+  darkToggle.addEventListener('change', () => {
+    if (darkToggle.checked) {
+      body.classList.add('dark-mode');
+      localStorage.setItem('darkMode', 'enabled');
+    } else {
+      body.classList.remove('dark-mode');
+      localStorage.setItem('darkMode', 'disabled');
+    }
+  });
+
+  // Listen for system theme changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('darkMode')) {
+      if (e.matches) {
+        body.classList.add('dark-mode');
+        darkToggle.checked = true;
+      } else {
+        body.classList.remove('dark-mode');
+        darkToggle.checked = false;
+      }
+    }
+  });
+}
+
+// Active Section Highlight
+function initSectionObserver() {
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const currentId = entry.target.getAttribute('id');
+        
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${currentId}`) {
+            link.classList.add("active");
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+}
+
+// Smooth Scrolling
+function initSmoothScrolling() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      
+      if (target) {
+        const headerHeight = document.querySelector('.navbar').offsetHeight;
+        const targetPosition = target.offsetTop - headerHeight;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+}
+
+// Contact Form Handling
+function initContactForm() {
+  if (!contactForm) return;
+
+  const formFields = {
+    name: document.getElementById('name'),
+    email: document.getElementById('email'),
+    phone: document.getElementById('phone'),
+    subject: document.getElementById('subject'),
+    message: document.getElementById('message')
+  };
+
+  const errorElements = {
+    name: document.getElementById('nameError'),
+    email: document.getElementById('emailError'),
+    phone: document.getElementById('phoneError'),
+    subject: document.getElementById('subjectError'),
+    message: document.getElementById('messageError')
+  };
+
+  const submitBtn = document.getElementById('submitBtn');
+  const formSuccess = document.getElementById('formSuccess');
+
+  // Validation functions
+  const validators = {
+    name: (value) => {
+      if (!value.trim()) return 'Nama lengkap wajib diisi';
+      if (value.trim().length < 2) return 'Nama terlalu pendek';
+      return '';
+    },
+    
+    email: (value) => {
+      if (!value.trim()) return 'Email wajib diisi';
+      if (!/^\S+@\S+\.\S+$/.test(value)) return 'Format email tidak valid';
+      return '';
+    },
+    
+    phone: (value) => {
+      if (value && !/^[\d\s\-\+\(\)]{10,}$/.test(value)) {
+        return 'Format nomor telepon tidak valid';
+      }
+      return '';
+    },
+    
+    subject: (value) => {
+      if (!value.trim()) return 'Subjek wajib diisi';
+      if (value.trim().length < 5) return 'Subjek terlalu pendek';
+      return '';
+    },
+    
+    message: (value) => {
+      if (!value.trim()) return 'Pesan wajib diisi';
+      if (value.trim().length < 10) return 'Pesan terlalu pendek (minimal 10 karakter)';
+      return '';
+    }
+  };
+
+  // Real-time validation
+  Object.keys(formFields).forEach(fieldName => {
+    const field = formFields[fieldName];
+    const errorElement = errorElements[fieldName];
+
+    if (field && errorElement) {
+      field.addEventListener('blur', () => validateField(fieldName));
+      field.addEventListener('input', () => {
+        if (errorElement.textContent) {
+          validateField(fieldName);
+        }
+      });
+    }
+  });
+
+  function validateField(fieldName) {
+    const field = formFields[fieldName];
+    const errorElement = errorElements[fieldName];
+    const value = field.value;
+    const error = validators[fieldName](value);
+
+    if (error) {
+      field.classList.add('error');
+      errorElement.textContent = error;
+      return false;
+    } else {
+      field.classList.remove('error');
+      errorElement.textContent = '';
+      return true;
+    }
+  }
+
+  function validateForm() {
+    let isValid = true;
+    
+    Object.keys(validators).forEach(fieldName => {
+      if (!validateField(fieldName)) {
+        isValid = false;
+      }
+    });
+    
+    return isValid;
+  }
+
+  // Form submission
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
+      showNotification('Harap perbaiki error pada form', 'error');
+      return;
+    }
+
+    const formData = {
+      name: formFields.name.value,
+      email: formFields.email.value,
+      phone: formFields.phone.value,
+      subject: formFields.subject.value,
+      message: formFields.message.value,
+      timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent
+    };
+
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengirim...';
+
+    try {
+      // Save to localStorage as backup
+      saveToLocalStorage(formData);
+      
+      // Try to send via Formspree
+      const response = await sendToFormspree(formData);
+      
+      if (response.ok) {
+        showSuccess();
+        contactForm.reset();
+        showNotification('Pesan berhasil dikirim!', 'success');
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      showSuccess(); // Show success anyway since we saved locally
+      showNotification('Pesan berhasil disimpan secara lokal', 'success');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Pesan';
+    }
+  });
+
+  function saveToLocalStorage(formData) {
+    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    submissions.push({
+      ...formData,
+      id: Date.now()
+    });
+    localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+  }
+
+  async function sendToFormspree(formData) {
+    // Replace with your actual Formspree endpoint
+    return await fetch('https://formspree.io/f/your-form-id', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
+  }
+
+  function showSuccess() {
+    formSuccess.style.display = 'block';
+    setTimeout(() => {
+      formSuccess.style.display = 'none';
+    }, 5000);
+  }
+}
+
+// === FORM KONTAK DENGAN KOMENTAR ===
+document.addEventListener('DOMContentLoaded', function() {
+  const contactForm = document.getElementById('contactForm');
+  const commentsContainer = document.getElementById('commentsContainer');
+  const noComments = document.getElementById('noComments');
+  const refreshBtn = document.getElementById('refreshComments');
+  const clearStorageBtn = document.getElementById('clearStorage');
+  const storageCount = document.getElementById('storageCount');
+  const storageProgress = document.getElementById('storageProgress');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitText = document.getElementById('submitText');
+  const submitSpinner = document.getElementById('submitSpinner');
+  const saveToLocalCheckbox = document.getElementById('saveToLocal');
+
+  // Inisialisasi
+  loadComments();
+  updateStorageInfo();
+
+  // Fungsi untuk memuat komentar dari localStorage
+  function loadComments() {
+    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    
+    if (submissions.length === 0) {
+      commentsContainer.innerHTML = noComments.outerHTML;
+      return;
+    }
+    
+    // Sort by date (newest first)
+    submissions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    
+    commentsContainer.innerHTML = '';
+    
+    submissions.forEach((submission, index) => {
+      const commentCard = createCommentCard(submission, index);
+      commentsContainer.appendChild(commentCard);
+    });
+  }
+
+  // Fungsi untuk membuat elemen komentar
+  function createCommentCard(submission, index) {
+    const date = new Date(submission.timestamp);
+    const formattedDate = date.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    
+    const initials = submission.name.split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .substring(0, 2);
+    
+    const card = document.createElement('div');
+    card.className = 'comment-card';
+    card.dataset.id = submission.id;
+    
+    card.innerHTML = `
+      <div class="comment-header">
+        <div class="comment-author">
+          <div class="avatar">${initials}</div>
+          <div class="comment-meta">
+            <h4 class="comment-name">${escapeHtml(submission.name)}</h4>
+            <span class="comment-email">${escapeHtml(submission.email)}</span>
+          </div>
+        </div>
+        <span class="comment-time">${formattedDate}</span>
+      </div>
+      
+      <div class="comment-content">
+        <div class="comment-subject">
+          <i class="bi bi-tag"></i>
+          ${escapeHtml(submission.subject)}
+        </div>
+        <div class="comment-text">
+          ${escapeHtml(submission.message)}
+        </div>
+      </div>
+      
+      <div class="comment-footer">
+        <div class="comment-contact">
+          ${submission.phone ? `<i class="bi bi-telephone"></i> ${escapeHtml(submission.phone)}` : ''}
+        </div>
+        <div class="comment-actions">
+          <button class="comment-delete" data-id="${submission.id}">
+            <i class="bi bi-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    `;
+    
+    // Tambahkan event listener untuk tombol hapus
+    const deleteBtn = card.querySelector('.comment-delete');
+    deleteBtn.addEventListener('click', () => deleteComment(submission.id));
+    
+    return card;
+  }
+
+  // Fungsi untuk menghapus komentar
+  function deleteComment(id) {
+    if (!confirm('Apakah Anda yakin ingin menghapus komentar ini?')) return;
+    
+    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    const filtered = submissions.filter(sub => sub.id !== id);
+    
+    localStorage.setItem('contactSubmissions', JSON.stringify(filtered));
+    loadComments();
+    updateStorageInfo();
+    
+    showNotification('Komentar berhasil dihapus!', 'success');
+  }
+
+  // Fungsi untuk mengupdate informasi storage
+  function updateStorageInfo() {
+    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    const count = submissions.length;
+    const maxStorage = 5000; // 5MB perkiraan
+    const usedPercentage = (count / 100) * 100; // Simulasi
+    
+    storageCount.textContent = count;
+    storageProgress.style.width = `${Math.min(usedPercentage, 100)}%`;
+    
+    // Update warna progress bar berdasarkan usage
+    if (usedPercentage > 80) {
+      storageProgress.style.background = 'linear-gradient(90deg, #ff6b6b, #ff8e53)';
+    } else if (usedPercentage > 50) {
+      storageProgress.style.background = 'linear-gradient(90deg, #ffd166, #ffb347)';
+    }
+  }
+
+  // Fungsi untuk menampilkan notifikasi
+  function showNotification(message, type = 'info') {
+    // Hapus notifikasi sebelumnya
+    const existingNotification = document.querySelector('.notification-toast');
+    if (existingNotification) existingNotification.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = `notification-toast alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+      min-width: 300px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    `;
+    
+    notification.innerHTML = `
+      <strong>${type === 'success' ? '✓' : '⚠'} ${type === 'success' ? 'Sukses' : 'Error'}</strong>
+      <div>${message}</div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto remove setelah 5 detik
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.remove();
+      }
+    }, 5000);
+  }
+
+  // Fungsi untuk menghindari XSS
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Validasi form
+  function validateForm() {
+    let isValid = true;
+    const fields = ['name', 'email', 'subject', 'message'];
+    
+    fields.forEach(field => {
+      const input = document.getElementById(field);
+      const error = document.getElementById(`${field}Error`);
+      
+      if (input.value.trim() === '') {
+        input.classList.add('is-invalid');
+        error.textContent = 'Field ini wajib diisi';
+        isValid = false;
+      } else {
+        input.classList.remove('is-invalid');
+        error.textContent = '';
+      }
+    });
+    
+    // Validasi email
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (email.value && !emailRegex.test(email.value)) {
+      email.classList.add('is-invalid');
+      emailError.textContent = 'Format email tidak valid';
+      isValid = false;
+    }
+    
+    return isValid;
+  }
+
+  // Event listener untuk form submission
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
+      showNotification('Harap perbaiki error pada form', 'error');
+      return;
+    }
+
+    const formData = {
+      id: Date.now(),
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      subject: document.getElementById('subject').value.trim(),
+      message: document.getElementById('message').value.trim(),
+      timestamp: new Date().toISOString()
+    };
+
+    // Tampilkan loading state
+    submitBtn.disabled = true;
+    submitText.textContent = 'Mengirim...';
+    submitSpinner.classList.remove('d-none');
+
+    try {
+      // Simpan ke localStorage jika checkbox dicentang
+      if (saveToLocalCheckbox.checked) {
+        saveToLocalStorage(formData);
+      }
+      
+      // Coba kirim ke Formspree (opsional)
+      const response = await sendToFormspree(formData);
+      
+      if (response.ok) {
+        showSuccess();
+        contactForm.reset();
+        showNotification('Pesan berhasil dikirim!', 'success');
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      // Tetap tampilkan sukses jika simpan lokal berhasil
+      if (saveToLocalCheckbox.checked) {
+        showSuccess();
+        showNotification('Pesan berhasil disimpan secara lokal', 'success');
+      } else {
+        showNotification('Gagal mengirim pesan', 'error');
+      }
+    } finally {
+      // Reset loading state
+      submitBtn.disabled = false;
+      submitText.textContent = 'Kirim Pesan';
+      submitSpinner.classList.add('d-none');
+      
+      // Update tampilan komentar
+      loadComments();
+      updateStorageInfo();
+    }
+  });
+
+  function saveToLocalStorage(formData) {
+    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    submissions.push(formData);
+    localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+  }
+
+  async function sendToFormspree(formData) {
+    // Ganti dengan endpoint Formspree Anda
+    const formspreeEndpoint = 'https://formspree.io/f/your-form-id';
+    
+    return await fetch(formspreeEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(formData),
+    });
+  }
+
+  function showSuccess() {
+    const successAlert = document.getElementById('formSuccess');
+    successAlert.classList.remove('d-none');
+    
+    setTimeout(() => {
+      successAlert.classList.add('d-none');
+    }, 5000);
+  }
+
+  // Event listener untuk refresh komentar
+  refreshBtn.addEventListener('click', () => {
+    loadComments();
+    updateStorageInfo();
+    showNotification('Komentar diperbarui!', 'success');
+  });
+
+  // Event listener untuk hapus semua komentar
+  clearStorageBtn.addEventListener('click', () => {
+    if (!confirm('Apakah Anda yakin ingin menghapus SEMUA komentar? Tindakan ini tidak dapat dibatalkan.')) return;
+    
+    localStorage.removeItem('contactSubmissions');
+    loadComments();
+    updateStorageInfo();
+    showNotification('Semua komentar berhasil dihapus!', 'success');
+  });
+});
+
+// WhatsApp Widget
+function initWhatsAppWidget() {
+  if (!whatsappWidget) return;
+
+  const phoneNumber = "6287838495465"; // Replace with actual number
+  const defaultMessage = "Halo, saya ingin bertanya tentang jurusan RPL di SMK Muhammadiyah 1 Yogyakarta";
+
+  let isOpen = false;
+
+  whatsappHeader.addEventListener('click', () => {
+    isOpen = !isOpen;
+    whatsappContent.style.display = isOpen ? 'block' : 'none';
+    whatsappWidget.classList.toggle('open', isOpen);
+  });
+
+  whatsappButton.addEventListener('click', () => {
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    
+    // Track click (you can integrate with analytics here)
+    console.log('WhatsApp button clicked');
+  });
+
+  // Auto-close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (isOpen && !whatsappWidget.contains(e.target)) {
+      isOpen = false;
+      whatsappContent.style.display = 'none';
+      whatsappWidget.classList.remove('open');
+    }
+  });
+}
+
+// Calendar Functionality
+function initCalendar() {
+  const prevMonthBtn = document.querySelector('.prev-month');
+  const nextMonthBtn = document.querySelector('.next-month');
+  const currentMonthBtn = document.querySelector('.current-month');
+  const calendarHeader = document.querySelector('.calendar-header h3');
+  
+  if (!prevMonthBtn || !nextMonthBtn) return;
+
+  let currentDate = new Date();
+
+  function updateCalendar() {
+    const monthNames = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    
+    const currentMonth = monthNames[currentDate.getMonth()];
+    const currentYear = currentDate.getFullYear();
+    
+    calendarHeader.textContent = `${currentMonth} ${currentYear}`;
+    
+    // In a real implementation, you would filter and display events for this month
+    updateEventsForMonth(currentDate);
+  }
+
+  function updateEventsForMonth(date) {
+    // This is where you would filter events based on the current month
+    // For now, we'll just highlight if there are events in the current month
+    const events = document.querySelectorAll('.event-item');
+    
+    events.forEach(event => {
+      // Simple demonstration - in real app, compare with actual event dates
+      event.style.opacity = '1';
+    });
+  }
+
+  prevMonthBtn.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    updateCalendar();
+  });
+
+  nextMonthBtn.addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    updateCalendar();
+  });
+
+  currentMonthBtn.addEventListener('click', () => {
+    currentDate = new Date();
+    updateCalendar();
+  });
+
+  updateCalendar();
+}
+
+// Skill Bars Animation
+function initSkillBars() {
+  const skillBars = document.querySelectorAll('.skill-progress');
+  
+  if (!skillBars.length) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.5
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const skillBar = entry.target;
+        const width = skillBar.getAttribute('data-width') + '%';
+        
+        setTimeout(() => {
+          skillBar.style.width = width;
+        }, 200);
+        
+        observer.unobserve(skillBar);
+      }
+    });
+  }, observerOptions);
+
+  skillBars.forEach(bar => {
+    observer.observe(bar);
+  });
+}
+
+// Notification System
+function initNotificationSystem() {
+  const notificationContainer = document.createElement('div');
+  notificationContainer.className = 'notification-container';
+  notificationContainer.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 10000;
+    max-width: 300px;
+  `;
+  document.body.appendChild(notificationContainer);
+
+  window.showNotification = function(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.style.cssText = `
+      background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+      color: white;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    `;
+    notification.textContent = message;
+
+    notificationContainer.appendChild(notification);
+
+    // Animate in
+    setTimeout(() => {
+      notification.style.transform = 'translateX(0)';
+    }, 100);
+
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.parentNode.removeChild(notification);
+        }
+      }, 300);
+    }, 5000);
+  };
+}
+
+// Performance Monitoring
+function initPerformanceMonitoring() {
+  // Log page load performance
+  window.addEventListener('load', () => {
+    if ('performance' in window) {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (navigation) {
+        console.log('Page load time:', navigation.loadEventEnd - navigation.fetchStart, 'ms');
+      }
+    }
+  });
+
+  // Lazy loading for images
+  const images = document.querySelectorAll('img[loading="lazy"]');
+  if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          imageObserver.unobserve(img);
+        }
+      });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+  }
+}
+
+// Keyboard Navigation
+function initKeyboardNavigation() {
+  document.addEventListener('keydown', (e) => {
+    // Skip if user is typing in form
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+      return;
+    }
+
+    // Escape key closes modals/dropdowns
+    if (e.key === 'Escape') {
+      // Close mobile menu
+      if (navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+      }
+      
+      // Close WhatsApp widget
+      if (whatsappContent.style.display === 'block') {
+        whatsappContent.style.display = 'none';
+        whatsappWidget.classList.remove('open');
+      }
+    }
+
+    // Tab key navigation enhancement
+    if (e.key === 'Tab') {
+      document.documentElement.classList.add('keyboard-navigation');
+    }
+  });
+
+  document.addEventListener('mousedown', () => {
+    document.documentElement.classList.remove('keyboard-navigation');
+  });
+}
+
+// Error Boundary
+function initErrorHandling() {
+  window.addEventListener('error', (e) => {
+    console.error('Global error:', e.error);
+    // You can send this to an error tracking service
+  });
+
+  window.addEventListener('unhandledrejection', (e) => {
+    console.error('Unhandled promise rejection:', e.reason);
+    e.preventDefault();
+  });
+}
+
+// Initialize everything when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    initMobileNavigation();
+    initDarkMode();
+    initSectionObserver();
+    initSmoothScrolling();
+    initContactForm();
+    initWhatsAppWidget();
+    initCalendar();
+    initSkillBars();
+    initNotificationSystem();
+    initPerformanceMonitoring();
+    initKeyboardNavigation();
+    initErrorHandling();
+
+    console.log('✅ All features initialized successfully');
+  } catch (error) {
+    console.error('❌ Error initializing features:', error);
+  }
+});
+
+// Service Worker Registration (Progressive Web App)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('SW registered: ', registration);
+      })
+      .catch(registrationError => {
+        console.log('SW registration failed: ', registrationError);
+      });
+  });
+}
+
+// Export for testing (if needed)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    initMobileNavigation,
+    initDarkMode,
+    initContactForm,
+    initWhatsAppWidget
+  };
+}</script>
+</body>
+</html>
